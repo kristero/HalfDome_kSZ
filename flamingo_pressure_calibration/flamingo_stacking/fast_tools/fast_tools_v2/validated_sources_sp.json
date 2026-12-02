@@ -1,0 +1,24 @@
+{
+ "note": "sha256 of ast.get_source_segment of each reproduced runner function; computed 2026-11-30 from the C1 runner copy (receipt runner_c1_laucov_20261126T094139Z.sha256); identical in the S5 runner (postrules c72ca0ad, prepare_inputs cca427e3)",
+ "runner_receipt": "runner_c1_laucov_20261126T094139Z.sha256",
+ "s5_identical": {
+  "prepare_inputs.py:read_rows": true,
+  "prepare_inputs.py:save_views": true,
+  "prepare_inputs.py:stack_products": true,
+  "prepare_inputs.py:prepare": true,
+  "postrules.py:stack_with_errors": true,
+  "postrules.py:stack_estimates": true,
+  "postrules.py:weighted_quantiles": true,
+  "postrules.py:sort_columns": true
+ },
+ "function_sha256": {
+  "prepare_inputs.py:read_rows": "befcc089a55f52dca5f486450740252db2c7c2536a07bb106931c0d8f9a0cdd6",
+  "prepare_inputs.py:save_views": "4a20cbe4dade884b06ddb247f9b086e046b707b05a46f3f1e7e8587e02c05c8a",
+  "prepare_inputs.py:stack_products": "864efcae1d90f72829fdc2cc1ae29ca82ff4216f6f668973fe8df9be002a6440",
+  "prepare_inputs.py:prepare": "c0e311bbe4b917d8bbd7b74621145add8d9dc16a63da6252b944154ef906508b",
+  "postrules.py:stack_with_errors": "3d74fd2b7ab81fc370c65e2aa1f263278b58b2c432905ce5811be38ffbe3f760",
+  "postrules.py:stack_estimates": "4ff153c0ac2d5908e2c11a41c640a70dd62b07978916eac999e7873fda4375cb",
+  "postrules.py:weighted_quantiles": "ea20cfe9e15e53b216aca21b9e5e7c00ccda832868b76eeda55479fa334e9af3",
+  "postrules.py:sort_columns": "aca5f2cb28cfc902462d8650604afdd6752c2b61a05a92c83b5c9057b88aec74"
+ }
+}

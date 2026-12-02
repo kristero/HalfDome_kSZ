@@ -1,0 +1,50 @@
+{
+ "ready": true,
+ "deployer_tid": "SP_stackstats_speedup",
+ "timestamp_utc": "20261130T135821Z",
+ "tools_dir": "/net/schelde/data2/nagainis/HalfDome_runtime/BB_shell_base_preflight_20261109/fast_tools_v2",
+ "sha256sums_sha256": "8caa8ffc3021d701771e67ed4b531764528161031d574275744afc467ffbce90",
+ "tools": {
+  "prepare_parallel": {
+   "ready": true,
+   "reproduces": "pipeline.py --stage prepare: F1 parallel profile table (if absent) + unchanged prepare_inputs.prepare with the SP exact fast rest (stackstats_fast_v2)",
+   "markers": [
+    "00SS/fitting_inputs.hdf5",
+    "00SS/radius_comparison.json",
+    "00SS/stack_statistics.hdf5"
+   ],
+   "worker_rss_GiB": 2.1,
+   "main_rss_GiB": 4.5
+  },
+  "stack_statistics": {
+   "ready": true,
+   "reproduces": "stack_statistics.hdf5 of the given runner from an existing fitting_inputs.hdf5 (read-only) into a NEW file"
+  },
+  "fast_merge": {
+   "ready": true,
+   "reproduces": "BB F1 fastmerge_v2 (byte-identical copy)"
+  },
+  "fast_conservation": {
+   "ready": true,
+   "reproduces": "BB F1 conservation_fast_v2 (byte-identical copy)"
+  }
+ },
+ "measured_peak_rss_GiB_info_only": {
+  "prepare_rest_one_process": {
+   "0077_z0": 3.84,
+   "0037_z2": 1.56
+  },
+  "stack_statistics": {
+   "0077": 2.48,
+   "0037": 1.0
+  }
+ },
+ "gate": "tests/SP_stackstats_speedup/RESULTS.json (full census 0077 and 0037: bitwise vs stage-0 products, RG2 C1 files and a full serial C1 stack_products)",
+ "enabled_by": "BB FT2_fast_tools_v2_enable",
+ "enabled_utc": "20261202T155117Z",
+ "scope": "L1_m9-size lanes: L1 (1 Gpc) outputs with the v2 binning (lowest stacked edge 10^12.7) and the 109-shell storage grid (L1_m9 stages, L1_m9 feedback variations). L1_m8 only with the same binning and storage grid; any finer grid or lower minimum mass, and every L2p8-size output, waits for SP_stackstats_speedupc_check must-change 2 (per-largest-bin memory check).",
+ "requires_lane_driver": "tests/FT2_fast_tools_v2_enable/code/lane_driver.py (sha256 d7af0929...) or a later copy; LAUNCH_stage0/ST1 copies must not use this directory",
+ "check": "tests/SP_stackstats_speedupc_check/RESULTS.json:verdict (CONFIRMED; ready allowed for L1_m9-size lanes after must-change 1, done by FT2)",
+ "previous_flag_sha256": "e41481e5c51bd2d6683f81d3a64a0f03eeaf896f16aa3653acea6f49937c1454",
+ "scope_corrected_by": "BB FT2_fast_tools_v2_enablec_check must-change 1 (2026-12-02)"
+}

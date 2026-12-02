@@ -1,0 +1,8 @@
+#!/bin/bash
+# BB fast tools v2 (SP_stackstats_speedup, 2026-11-30): stack_statistics --root R --snapshot S [options]; see README.md and fast_tools_cli_v2.py.
+# Deployed without the .sh suffix as fast_tools_v2/stack_statistics (the name lane_driver.py runs: bash <tools_dir>/<tool> ...).
+# Run under guarded_run.py (nice 19): pipeline.guard() refuses otherwise on maas.
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+PY=${FAST_TOOLS_PYTHON:-/home/nagainis/HalfDome/flamingo_pressure_calibration/profile_test_L1_m9_0077_20261007/venv/bin/python}
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+exec "$PY" -B "$HERE/fast_tools_cli_v2.py" stack_statistics "$@"

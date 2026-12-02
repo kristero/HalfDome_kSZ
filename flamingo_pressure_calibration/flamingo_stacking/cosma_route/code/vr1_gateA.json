@@ -1,0 +1,80 @@
+{
+ "plan_version": "vr1-gateA",
+ "purpose": "VR1 gate G1: 0077 particles + SOAP from hypernova, membership from COSMA; one chunk (supervisor --files 17 --no-tail)",
+ "runtime_root": "/data2/nagainis/HalfDome_runtime/vr1_gate/A",
+ "mirror_root": "/data2/nagainis/HalfDome_runtime/vr1_gate/A/mirror",
+ "runner_config": "/data2/nagainis/HalfDome_runtime/vr1_gate/A/config_gateA.json",
+ "output_root": "/data2/nagainis/HalfDome_runtime/vr1_gate/A_out",
+ "scratch_root": "/data1/nagainis_vr1/scratch_A",
+ "replica_root": "/data1/nagainis_vr1/replicas_A",
+ "lock_dir": "/tmp/nagainis_vr1_gateA_locks",
+ "outputs": [
+  77
+ ],
+ "policy_default": {
+  "particles": "hypernova",
+  "soap": "hypernova",
+  "membership": "cosma"
+ },
+ "policy": {},
+ "delete_after_tail": [
+  "membership"
+ ],
+ "gate": true,
+ "limits": {
+  "streams_per_build": 2,
+  "streams_per_stage": 2,
+  "n_slots": 4,
+  "max_builds": 1,
+  "max_replicas": 1,
+  "max_tasks_stage0_running": 2,
+  "max_tasks_alone": 2,
+  "max_tails": 0,
+  "max_staged_outputs": 1,
+  "max_stage_tasks": 1,
+  "max_busy_procs": 4,
+  "load_max": "machine",
+  "task_rss_stop_gib": 16.0,
+  "ours_rss_cap_gib": 60.0,
+  "replica_min_free_gib": 60.0,
+  "stage_min_free_gib": 1000.0,
+  "output_min_free_gib": 500.0,
+  "build_rss_stop_gib": 8.0,
+  "attempts_cosma": 3,
+  "attempts_local": 3,
+  "content_min_eval": 500,
+  "rehash_before_delete": false,
+  "serial_tasks": false,
+  "verify_rss_gib": 24.0,
+  "max_verifies": 1
+ },
+ "dry_run": null,
+ "_help": {
+  "host": "plan host (short name); locks, COSMA stream slots and every task run there",
+  "runtime_root": "route state, receipts (COSMA ledger, membership/SOAP/replica/verify/deletion), logs, the mirror and the route code (leukermeer /data2, local)",
+  "mirror_root": "the runner's data_root: <run>/snapshots/flamingo_SSSS/ (hypernova outputs: symlinks to the hypernova top + 64 chunks; COSMA outputs: v2 top + swift_snapshot_SSSS -> <replica_root>/SSSS) and <run>/SOAP-HBT/{halo_properties_SSSS.hdf5 (hypernova symlink or COSMA whole file), membership_SSSS/ (64 COSMA whole files)}",
+  "policy_default/policy": "per output: particles hypernova|cosma, soap hypernova|cosma, membership cosma (link:<dir> for gates only)",
+  "delete_after_tail": "staged COSMA inputs deleted (with receipts) once receipts/complete_SSSS.json exists; after that the identity cannot be recomputed until a re-download (same bytes and mtime, so the same identity)",
+  "output_root": "runner products (leukermeer /data2)",
+  "scratch_root": "extraction work arrays, node-local NVMe /data1 (guarded_run allows the /data1 prefix)",
+  "replica_root": "gas-only replicas of COSMA chunk files, node-local NVMe /data1",
+  "limits": "booking 16 cores / ~160 GB: max_busy_procs busy python processes of ours, ours_rss_cap_gib RSS of all our processes; COSMA streams capped by the n_slots flock pool (AW cap 4); load_max machine = guarded_run 0.75 x cpus; memory floor = guarded_run max(5, 0.12 x MemTotal)"
+ },
+ "host": "leukermeer",
+ "run": "L1000N1800/HYDRO_STRONGEST_AGN",
+ "hypernova_run_root": "/net/hypernova/data2/FLAMINGO/L1000N1800/HYDRO_STRONGEST_AGN",
+ "cosma_run": "FLAMINGO/L1_m9/fgas-8sigma",
+ "runner_dir": "/data2/nagainis/HalfDome_runtime/fullsnap_v2_fgas8/code/fullsnap_production_v2",
+ "launch_config": "/data2/nagainis/HalfDome_runtime/fullsnap_v2_fgas8/code/fullsnap_production_v2/config.json",
+ "runner_receipt": "runner_vr1_fgas8_20261202T173718Z.sha256",
+ "runner_receipt_sha256": "7a320a84875bbaeab283e351f11d73ba83af8ed8da1e35bbc6724339d429cfe7",
+ "runner_files": 32,
+ "slot_dir": "/tmp/nagainis_cosma_slots",
+ "xray_source": "chunk_values",
+ "tail_driver": {
+  "script": "st1_tail.sh -> lane_driver.py (VR1 generalised copy of the FT2 lane driver d7af0929...)",
+  "fast_dir": "/net/schelde/data2/nagainis/HalfDome_runtime/BB_shell_base_preflight_20261109/fast_tools_v2",
+  "max_fast_procs": 4,
+  "sha256sums_expected": "8caa8ffc3021d701771e67ed4b531764528161031d574275744afc467ffbce90"
+ }
+}
